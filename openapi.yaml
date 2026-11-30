@@ -1,0 +1,85 @@
+openapi: "3.1.0"
+info:
+  title: PaymentsCo API
+  version: "1.0.0"
+  description: PaymentsCo API v1 baseline specification for APISync live demo
+servers:
+  - url: https://api.paymentsco.com
+paths:
+  /v1/charges:
+    delete:
+      operationId: deleteCharge
+      summary: Cancel a pending charge
+      responses:
+        "200":
+          description: Charge cancelled
+  /v1/payments:
+    get:
+      operationId: listPayments
+      summary: List payments
+      parameters:
+        - name: currency
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Payment list
+    post:
+      operationId: createPayment
+      summary: Create a payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: integer
+              required:
+                - amount
+      responses:
+        "201":
+          description: Payment created
+  /v1/transfers:
+    post:
+      operationId: createTransfer
+      summary: Create a bank transfer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: integer
+                account_id:
+                  type: string
+              required:
+                - amount
+                - account_id
+      responses:
+        "201":
+          description: Transfer created
+  /v1/health/legacy:
+    get:
+      operationId: legacyHealth
+      summary: Legacy health endpoint
+      responses:
+        "200":
+          description: OK
+  /v1/customers:
+    get:
+      operationId: listCustomers
+      summary: List customers
+      responses:
+        "200":
+          description: Customer list

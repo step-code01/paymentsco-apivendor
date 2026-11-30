@@ -1,0 +1,100 @@
+openapi: "3.1.0"
+info:
+  title: PaymentsCo API
+  version: "2.0.0"
+  description: PaymentsCo API v2 release introducing breaking and additive changes
+servers:
+  - url: https://api.paymentsco.com
+paths:
+  /v2/charges:
+    delete:
+      operationId: deleteCharge
+      summary: Cancel a pending charge
+      responses:
+        "200":
+          description: Charge cancelled
+  /v1/payments:
+    get:
+      operationId: listPayments
+      summary: List payments
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Payment list
+    post:
+      operationId: createPayment
+      summary: Create a payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: integer
+                currency:
+                  type: string
+              required:
+                - amount
+                - currency
+      responses:
+        "201":
+          description: Payment created
+  /v1/transfers:
+    post:
+      operationId: createTransfer
+      summary: Create a bank transfer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: integer
+                account_id:
+                  type: string
+                destination_country:
+                  type: string
+              required:
+                - amount
+                - account_id
+                - destination_country
+      responses:
+        "201":
+          description: Transfer created
+  /v1/refunds:
+    post:
+      operationId: createRefund
+      summary: Create a refund for a settled charge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                charge_id:
+                  type: string
+                amount:
+                  type: integer
+              required:
+                - charge_id
+                - amount
+      responses:
+        "201":
+          description: Refund created
+  /v1/customers:
+    get:
+      operationId: listCustomers
+      summary: List customers
+      responses:
+        "200":
+          description: Customer list
